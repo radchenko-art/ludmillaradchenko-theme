@@ -7,6 +7,8 @@ window.lrCounterpart = {{ product.metafields.custom.counterpart_url.value | defa
  if(/bot|crawl|spider|lighthouse|preview/i.test(navigator.userAgent) || navigator.webdriver) return;
  if(/^\/(cart|checkout|account|challenge|password)/.test(location.pathname)) return;
  if(/[?&]lr_stay=1/.test(location.search)) return;
+ if(/art-garage/.test(location.pathname)){ try{ sessionStorage.setItem('lr_ag','1'); }catch(e){} return; }
+ try{ if(sessionStorage.getItem('lr_ag')) return; }catch(e){}
  function chosen(){
   var raw=null, m=document.cookie.match(/(?:^|;\s*)lr_preferred_store=([^;]+)/);
   if(m){ try{ raw=decodeURIComponent(m[1]); }catch(e){} }
