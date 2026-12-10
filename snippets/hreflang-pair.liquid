@@ -1,52 +1,59 @@
 {%- comment -%}
   hreflang-pair.liquid
 
-  Cross-store hreflang between ludmillaradchenko.art (en, x-default) and
-  uae.ludmillaradchenko.art (en-AE). An identical copy sits in both themes, so
-  whatever one store says about a path the other says too, and the annotation is
-  reciprocal, which is what Google asks for.
+  Cross-store hreflang between ludmillaradchenko.art (en) and
+  uae.ludmillaradchenko.art (en-AE). An identical copy sits in both themes.
 
-  Nothing here is a list. The path comes from canonical_url at render time, so a
-  product that is renamed or unpublished stops emitting by itself - no rebuild,
-  no sync, no maintenance.
+  Rule:
+    pair exists  -> both versions are listed, plus x-default
+    no pair      -> only this page is listed, and nothing points at a 404
+
+  Where the pair list comes from: the shop metafield custom.hreflang_paths,
+  rewritten on a schedule by hreflang-sync.py from the two live sitemaps. The
+  theme holds no list of its own and needs no edit when the catalogue changes;
+  a product that disappears from one store drops out of the metafield on the
+  next run and its counterpart link goes with it.
+
+  Liquid cannot query the other store, which is why the answer is stored rather
+  than computed here.
 
   canonical_url rather than request.path on purpose: a tag-filtered collection
   collapses onto the collection Shopify already declares canonical, and a
   paginated view (?page=2) carries a query string and is skipped, so an hreflang
-  can never contradict the canonical on the same page.
-
-  On a product page the pair is claimed only while the product is still for sale
-  here (product.available). A sold piece is the usual reason the other store no
-  longer lists it, so this removes most of the links that would point at a page
-  that is not there. Measured on the live stores: of the Italy-only products
-  60% are sold out, so the gate suppresses them.
-
-  It is a filter, not a guarantee. The two catalogues are not the same range:
-  Dubai sells courses and scarves Italy never listed, and Italy holds artworks
-  Dubai never listed, all of them in stock. Those still emit a link to a page
-  that does not exist on the other store. Google drops an alternate it cannot
-  fetch - the pair is ignored, valid pairs are unaffected - so the residue costs
-  Search Console warnings, not ranking. Closing it needs a per-product flag fed
-  from outside the theme, because Liquid cannot ask the other store anything.
+  never contradicts the canonical on the same page.
 {%- endcomment -%}
 {%- liquid
   assign hl_p = canonical_url | remove: 'https://uae.ludmillaradchenko.art' | remove: 'https://ludmillaradchenko.art'
-  assign hl_show = false
+  assign hl_ok = false
 
-  if request.page_type == 'index' or request.page_type == 'collection' or request.page_type == 'page'
-    assign hl_show = true
-  endif
-
-  if request.page_type == 'product' and product.available
-    assign hl_show = true
+  if request.page_type == 'index' or request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'page'
+    assign hl_ok = true
   endif
 
   if hl_p == blank or hl_p contains '?'
-    assign hl_show = false
+    assign hl_ok = false
+  endif
+
+  assign hl_raw = shop.metafields.custom.hreflang_paths.value | default: ''
+  assign hl_paths = hl_raw | split: ','
+  assign hl_pair = false
+  if hl_paths contains hl_p
+    assign hl_pair = true
+  endif
+
+  assign hl_is_uae = false
+  if request.host contains 'uae.'
+    assign hl_is_uae = true
   endif
 -%}
-{%- if hl_show -%}
+{%- if hl_ok -%}
+{%- if hl_pair -%}
 <link rel="alternate" hreflang="en" href="https://ludmillaradchenko.art{{ hl_p }}">
 <link rel="alternate" hreflang="en-ae" href="https://uae.ludmillaradchenko.art{{ hl_p }}">
 <link rel="alternate" hreflang="x-default" href="https://ludmillaradchenko.art{{ hl_p }}">
+{%- elsif hl_is_uae -%}
+<link rel="alternate" hreflang="en-ae" href="https://uae.ludmillaradchenko.art{{ hl_p }}">
+{%- else -%}
+<link rel="alternate" hreflang="en" href="https://ludmillaradchenko.art{{ hl_p }}">
+{%- endif -%}
 {%- endif -%}
