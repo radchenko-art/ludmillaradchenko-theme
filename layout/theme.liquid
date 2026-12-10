@@ -6,6 +6,7 @@
   lang="{{ request.locale.iso_code }}"
 >
   <head>
+  {% render 'hreflang-pair' %}
   <meta name="google-site-verification" content="b9NYFHB3iL_zGaUwopXextZP_SPvd1ZqNnK4TJCqhXY" />
     {%- if settings.favicon != blank -%}
       <link
