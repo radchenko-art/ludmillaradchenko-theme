@@ -114,7 +114,7 @@
         "xmas": {
           "type": "_announcement",
           "settings": {
-            "text": "Regali di Natale: ordina entro giovedì 17 dicembre per riceverli in tempo in Italia. Spedizione gratuita.",
+            "text": "Regali di Natale a regola d'arte: ordina entro giovedì 17 dicembre per riceverli in tempo in Italia. Spedizione gratuita.",
             "link": "shopify://collections/fullart-scarves-foulards",
             "font": "var(--font-body--family)",
             "font_size": "0.875rem"
