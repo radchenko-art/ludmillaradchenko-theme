@@ -3,6 +3,17 @@
   English text matches the PrestaShop notice from detail1521737380.tpl.
 {% endcomment %}
 
+{%- liquid
+  assign show_disclaimer = false
+  assign coll_handles = product.collections | map: 'handle'
+  if coll_handles contains 'art-works'
+    assign show_disclaimer = true
+  endif
+  if coll_handles contains 'fullart-scarves-foulards' or coll_handles contains 'multiple-art' or coll_handles contains 'fullart-multiples-limited-edition' or coll_handles contains 'yoga-art-matts' or coll_handles contains 'art-design'
+    assign show_disclaimer = false
+  endif
+-%}
+{%- if show_disclaimer -%}
 <div
   class="product-disclaimer spacing-style rte"
   {{ block.shopify_attributes }}
@@ -12,6 +23,7 @@
     <em><strong>***ATTENTION:***</strong> The prices indicated for the works reflect their value and market quotation. Any discounts managed by private galleries are not our responsibility.</em>
   </p>
 </div>
+{%- endif -%}
 
 {% stylesheet %}
   .product-disclaimer,
