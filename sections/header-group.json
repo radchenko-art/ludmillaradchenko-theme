@@ -107,9 +107,35 @@
         "enable_transparent_header_collection": false,
         "collection_color_scheme": "default"
       }
+    },
+    "christmas_bar": {
+      "type": "header-announcements",
+      "blocks": {
+        "xmas": {
+          "type": "_announcement",
+          "settings": {
+            "text": "Regali di Natale: ordina entro giovedì 17 dicembre per riceverli in tempo in Italia. Spedizione gratuita.",
+            "link": "shopify://collections/fullart-scarves-foulards",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem"
+          }
+        }
+      },
+      "block_order": [
+        "xmas"
+      ],
+      "settings": {
+        "speed": 5,
+        "section_width": "full-width",
+        "color_scheme": "scheme-5",
+        "divider_width": 0,
+        "padding-block-start": 10,
+        "padding-block-end": 10
+      }
     }
   },
   "order": [
+    "christmas_bar",
     "logo_and_customer",
     "header_menu"
   ]

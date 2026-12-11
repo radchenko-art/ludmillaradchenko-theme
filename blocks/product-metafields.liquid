@@ -5,7 +5,7 @@
 {% endcomment %}
 
 {% liquid
-  assign excl_keys_str = ''
+  assign excl_keys_str = 'counterpart_url,is_new,short_description,'
   for b in block.blocks
     if b.type == '_metafield-exclusion' and b.settings.key != blank
       assign key_stripped = b.settings.key | strip | downcase
@@ -25,7 +25,10 @@
   product.metafields.custom when iterated yields item where item[0] = key, item[1] = value.
 {% endcomment %}
 
-{% assign has_visible = false %}
+{% assign coll_handles = product.collections | map: 'handle' %}
+{% assign is_foulard = false %}
+{% if coll_handles contains 'fullart-scarves-foulards' %}{% assign is_foulard = true %}{% endif %}
+{% assign has_visible = true %}
 {% for item in product.metafields.custom %}
   {% assign mf_key = item[0] %}
   {% assign mf_value = item[1].value | default: item[1] %}
@@ -65,6 +68,14 @@
           <dd class="value">{{ mf_value }}</dd>
         {% endif %}
       {% endfor %}
+      {% if is_foulard %}
+        <dt class="name">Cura e lavaggio</dt>
+        <dd class="value">Lavaggio a 30°C al massimo, in un sacchetto per biancheria delicata, con ammorbidente. I colori non sbiadiscono.</dd>
+        <dt class="name">Da indossare</dt>
+        <dd class="value">Tessuto morbido e di alta qualità, adatto a ogni stagione e a ogni clima.</dd>
+      {% endif %}
+      <dt class="name">Resi e cambi</dt>
+      <dd class="value">Reso o cambio entro 15 giorni dalla consegna.</dd>
     </dl>
   </div>
 {% endif %}
@@ -94,7 +105,7 @@
     margin-left: 0;
     margin-right: 10px;
     min-height: 40px;
-    word-break: break-all;
+    overflow-wrap: anywhere;
   }
 
   .product-metafields .data-sheet dd.value:nth-of-type(even),
