@@ -69,10 +69,22 @@
         {% endif %}
       {% endfor %}
       {% if is_foulard %}
+        {% assign fl_t = product.title | downcase | remove: ' ' %}
+        {% assign fl_d = product.description | downcase %}
+        {% assign fl_size = '' %}{% assign fl_comp = '' %}
+        {% if fl_t contains '140x140' %}{% assign fl_size = '140 × 140 cm' %}{% assign fl_comp = 'Cashmere 40%, silk 40%, modal 20%' %}
+        {% elsif fl_t contains '140x200' or fl_t contains '200x140' %}{% assign fl_size = '140 × 200 cm' %}{% assign fl_comp = 'Cashmere 50%, modal 50%' %}{% endif %}
+        {% if fl_d contains '100%' and fl_d contains 'seta' or fl_d contains '100% silk' %}{% assign fl_comp = '' %}{% endif %}
+        {% if fl_size != '' %}<dt class="name">Size</dt><dd class="value">{{ fl_size }}</dd>{% endif %}
+        {% if fl_comp != '' %}<dt class="name">Composition</dt><dd class="value">{{ fl_comp }}</dd>{% endif %}
+        <dt class="name">Edition</dt><dd class="value">Numbered limited edition, signed by the artist</dd>
+        <dt class="name">Made in</dt><dd class="value">Made in Italy</dd>
         <dt class="name">Care</dt>
         <dd class="value">Wash at 30°C maximum, in a mesh laundry bag, with fabric softener. The colours do not fade.</dd>
         <dt class="name">Wear</dt>
         <dd class="value">Soft, high-quality fabric, made to wear in every season and any weather.</dd>
+        <dt class="name">Gift</dt>
+        <dd class="value">A work of art to give: it arrives in its own pouch, ready to gift.</dd>
       {% endif %}
       <dt class="name">Returns and exchanges</dt>
       <dd class="value">Return or exchange within 15 days of delivery.</dd>
