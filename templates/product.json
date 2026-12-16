@@ -433,7 +433,7 @@
             "lr_delivery_note": {
               "type": "lr-delivery-note",
               "settings": {
-                "text": "Spedizione gratuita · Italia in 2-3 giorni lavorativi, Europa in circa una settimana · Reso o cambio entro 15 giorni"
+                "text": "Spedizione gratuita in Italia (2-3 giorni lavorativi) · Europa 21 € (circa una settimana) · Reso o cambio entro 15 giorni"
               }
             }
           },
