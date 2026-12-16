@@ -429,6 +429,12 @@
                 "accordion_row_enG3f7",
                 "accordion_row_WiQ3Hm"
               ]
+            },
+            "lr_delivery_note": {
+              "type": "lr-delivery-note",
+              "settings": {
+                "text": "Free delivery · Dubai next working day, other emirates in 3 working days · Return or exchange within 15 days"
+              }
             }
           },
           "block_order": [
@@ -436,6 +442,7 @@
             "product_disclaimer_R4WEwH",
             "divider_VJhene",
             "buy_buttons_eYQEYi",
+            "lr_delivery_note",
             "divider_4anHj3",
             "contact_form_7EeerJ",
             "accordion_bzbdFU"

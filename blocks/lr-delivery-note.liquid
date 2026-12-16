@@ -1,0 +1,14 @@
+{%- liquid
+  assign coll_handles = closest.product.collections | map: 'handle'
+-%}
+{%- if coll_handles contains 'fullart-scarves-foulards' -%}
+<p class="lr-delivery-note" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+<style>.lr-delivery-note{font-size:.85rem;line-height:1.45;opacity:.75;margin:.25rem 0 .5rem;}</style>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Delivery note (foulards)",
+  "settings": [{"type": "text", "id": "text", "label": "Text", "default": "Free delivery"}],
+  "presets": [{"name": "Delivery note (foulards)", "category": "t:categories.product"}]
+}
+{% endschema %}
