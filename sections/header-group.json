@@ -114,7 +114,7 @@
         "xmas": {
           "type": "_announcement",
           "settings": {
-            "text": "Christmas gifts: order by Monday 21 December for UAE delivery, or Wednesday 23 December in Dubai. Free delivery.",
+            "text": "Complimentary delivery across the UAE. Next day in Dubai.",
             "link": "shopify://collections/fullart-scarves-foulards",
             "font": "var(--font-body--family)",
             "font_size": "0.875rem"
