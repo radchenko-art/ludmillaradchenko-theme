@@ -158,7 +158,8 @@
 
     {{ content_for_header }}
     {% render 'lr-geo' %}
-  </head>
+  <style>/* logo JPG has white bg: blend into ivory 24.12.2026 */ .logo-and-customer__logo-image,.header-logo__image,.logo-block img,img[src*='/files/logo.jpg']{mix-blend-mode:multiply}</style>
+</head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}{% if template.name == 'index' %} template-index{% endif %}{% if template.name == 'page' and template.suffix != blank %} template-page-{{ template.suffix }}{% endif %}">
     {% render 'bf-banner' %}
