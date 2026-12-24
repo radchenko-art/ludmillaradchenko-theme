@@ -479,19 +479,22 @@
   }
 
   .buy-buttons-block .add-to-cart-button.button {
-    background-color: #f11d21;
-    border-color: #f11d21;
-    color: #fff;
+    background-color: #141210;
+    border-color: #141210;
+    color: #F5F0E8;
+    transition: background-color .2s ease, transform .12s ease;
   }
 
+  .buy-buttons-block .add-to-cart-button.button:active:not(:disabled) { transform: scale(.98); }
+
   .buy-buttons-block .add-to-cart-button.button:hover:not(:disabled) {
-    background-color: #cc1115;
-    border-color: #cc1115;
+    background-color: #3a3530;
+    border-color: #3a3530;
   }
 
   .buy-buttons-block .add-to-cart-button.button:disabled {
-    background-color: #f11d21;
-    border-color: #f11d21;
+    background-color: #141210;
+    border-color: #141210;
     color: #fff;
     opacity: 0.65;
   }
