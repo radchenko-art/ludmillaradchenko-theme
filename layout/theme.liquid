@@ -161,6 +161,7 @@
   <style>/* logo JPG has white bg: blend into ivory 24.12.2026 */ .logo-and-customer__logo-image,.header-logo__image,.logo-block img,img[src*='/files/logo.jpg']{mix-blend-mode:multiply}</style>
 <style>/* 24.12.2026 menu wine + bigger logo */ .header__menu a,.menu-list__link,header nav a,.header-menu a{color:#5E1A24!important} .logo-and-customer__logo-image{height:92px!important;width:auto!important;max-height:none!important} @media(max-width:749px){.logo-and-customer__logo-image{height:76px!important}}</style>
 <style>/* 24.12 wishlist compact on phone */ @media(max-width:749px){.st-wishlist-details-button{font-size:0!important;padding:12px!important;gap:0!important;bottom:84px!important}.st-wishlist-details-button svg{width:22px!important;height:22px!important;margin:0!important}}</style>
+<style>/* 24.12 footer logo: give multiply a backdrop (footer has contain:content) */ footer .logo-block__image-wrapper{background:#F5F0E8}</style>
 </head>
 
   <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}{% if template.name == 'index' %} template-index{% endif %}{% if template.name == 'page' and template.suffix != blank %} template-page-{{ template.suffix }}{% endif %}">
