@@ -154,7 +154,8 @@
                     "padding-inline-start": 0,
                     "padding-inline-end": 0
                   },
-                  "blocks": {}
+                  "blocks": {},
+                  "disabled": true
                 },
                 "price_tVjtKg": {
                   "type": "price",
@@ -396,7 +397,8 @@
                         "padding-inline-start": 0,
                         "padding-inline-end": 0
                       },
-                      "blocks": {}
+                      "blocks": {},
+                      "disabled": true
                     },
                     "product_metafields_eakzc4": {
                       "type": "product-metafields",
